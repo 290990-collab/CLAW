@@ -10,7 +10,7 @@ This holds **only for what the user reads**.
 
 ## Form
 
-- The thing that matters most goes **last**: it is the first the user sees.
+- Open with the outcome, in one sentence. What the user has to decide or do goes **last**.
 - Every fact once. Detail proportional to the task, not to the effort spent.
 - Dense, in whole sentences: no invented abbreviations, arrow chains or
   fragments. Keep a technical term in its original language when translating it
