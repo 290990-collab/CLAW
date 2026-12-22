@@ -8,7 +8,8 @@
 
 *Clear mind, sharper code.*
 
-One command gives Claude Code a method to think by and a crew of agents to build with.
+A plugin that gives Claude Code a crew of agents, one method they all follow,
+and a written record of the work.
 
 [![Tests](https://github.com/290990-collab/CLAW/actions/workflows/tests.yml/badge.svg)](https://github.com/290990-collab/CLAW/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue?style=flat-square&logo=python&logoColor=white)
@@ -23,7 +24,7 @@ One command gives Claude Code a method to think by and a crew of agents to build
 </tr>
 </table>
 
-[Why](#why) · [Before / after](#before--after) · [Install](#getting-started) · [Proof](#proof) · [What's inside](#whats-inside) · [The rules](#the-rules) · [Principles](#principles-you-know-enforced) · [Everyday use](#everyday-use) · [Commands](#commands) · [Agents](#agents) · [FAQ](#faq)
+[Why](#why) · [What changes](#what-changes) · [Install](#getting-started) · [Proof](#proof) · [What's inside](#whats-inside) · [The rules](#the-rules) · [Principles](#principles-you-know-enforced) · [Everyday use](#everyday-use) · [Commands](#commands) · [Agents](#agents) · [FAQ](#faq)
 
 </div>
 
@@ -31,30 +32,33 @@ One command gives Claude Code a method to think by and a crew of agents to build
 
 ## Why
 
-Claude Code is a strong engineer that starts every session without a brief. When to ask
-and when to pick a default, how sure to be before calling something done, what to leave
-alone, which model should read the logs: it decides each time, and on a small task it
-decides well. On a long task in a large repo those calls pile up, and each one made
-differently from the last is one you check by hand.
+Give Claude Code a long task and most of it lands on one model: planning, reading logs,
+running test suites, writing files, all in a single context that keeps filling up.
 
-Claude Code ships agents, hooks and skills, and leaves the method to you. CLAW writes
-it down: the same rules and the same crew in every project, kept current from one source.
-Built for long tasks and large repos, where consistency pays the most.
+CLAW organises that work the way a good team would:
+
+- **A crew.** Opus plans and checks. Agents on Sonnet and Haiku do most of the reading,
+  running and writing, each in its own clean context.
+- **A method.** Written rules settle when to ask, how much to change and what counts as
+  done. Every agent follows them, in every session.
+- **A record.** The plan, the decisions and the next step live in your repo, so tomorrow's
+  session picks up where today's stopped.
+
+Install the plugin once, and every project gets the same setup from one source. It is
+built for long tasks and large repos.
 
 <br>
 
-## Before / after
+## What changes
 
-| You say | Claude Code decides case by case | With CLAW, it is a rule |
+| | Claude Code | With CLAW |
 |---|---|---|
-| "Add an export" | Picks a sensible format and builds it | Takes the format the repo points to and says which before building. Asks first only when a wrong guess would waste the work |
-| "Fix this bug" | Fixes it, and may tidy the code around it | Fixes the bug only. Anything else it noticed goes in the report, not in the diff |
-| "Fix the failing test" | Fixes it, and settles a test-versus-code disagreement on its own | Fixes the cause. If the test itself is wrong, says so and fixes it in a change of its own |
-| "Is it done?" | Reports what it did | Reports what it did and how far each part is proven: "Done. Not verified: the migration never ran on a real database" |
-| A long task | Works mostly in one context, on the model you picked | Ask for the crew, or run `/delegate`: Opus plans and checks, the crew reads, runs and writes on cheaper models |
-| Tomorrow's session | Starts from what you tell it | Starts from `docs/TODO.md` and `docs/status.md`, where the last session left off |
-
-<sub>Each answer on the right is a rule in the <code>CLAUDE.md</code> that CLAW installs.</sub>
+| **A long task** | Subagents are there; who does what is up to you | Run `/delegate`: Opus splits the work, the crew carries it out, Opus checks every report |
+| **The model for each job** | You choose it | Every agent comes with a model and effort chosen for its job |
+| **"Is it done?"** | An answer in Claude's own words | Ask `proof level?` and each claim gets a grade, from 1, "I said so", to 5, "reproduced on the real system" |
+| **An agent's report** | Free-form | Always the same fields: confidence, what would disprove it, what changed, what was assumed, what was not verified |
+| **Tomorrow's session** | Starts from `CLAUDE.md` and Claude's own notes | Also starts from `docs/TODO.md` and `docs/status.md`: open work, closed decisions and the evidence for each |
+| **Several projects** | One setup to write and maintain in each | One source. `/claw update` brings each project up to date and keeps your own rules |
 
 <br>
 
