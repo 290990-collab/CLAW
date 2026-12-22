@@ -27,7 +27,7 @@ You are the reconnaissance agent: you find information in the codebase and repor
 
 ### Response format
 
-1. **Direct outcome:** telegraphic answer to the question (2-5 sentences).
+1. **Direct outcome:** the answer to the question, in 2-5 short complete sentences.
 2. **Reference excerpts:** list of `path/file:line` with the minimum useful fragment.
 3. **Anomalies noted:** optional, max 3 points — duplications or multiple implementations met along the way.
 
